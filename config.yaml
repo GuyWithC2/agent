@@ -1,0 +1,53 @@
+# User Configuration - Edit this file with your details
+resume:
+  path: "C:/Users/Samina/Documents/agent/Abrar_Hussain_Resume_2026.pdf"
+  skills: []  # Auto-extracted from resume
+  experience_years: 10
+  preferred_roles:
+    - "Operations Manager"
+    - "Supply Chain Manager"
+    - "Project Manager"
+    - "Program Manager"
+    - "Operations Lead"
+    - "Marketplace Operations"
+    - "Vendor Manager"
+    - "Procurement Manager"
+    - "Process Improvement Manager"
+    - "Business Analyst"
+    - "Data Analyst"
+  visa_status: "Valid Spanish work authorization - no employer sponsorship required"
+  min_salary_eur: 45000
+  languages: ["English (Fluent)", "Spanish (Learning)", "Catalan (Beginner)"]
+
+location:
+  city: "Moia"
+  province: "Barcelona"
+  country: "Spain"
+  radius_km: 50
+  widen_to: ["Barcelona", "Tarragona"]
+
+llm:
+  provider: "none"  # "ollama", "llama.cpp", or "none"
+  model: "llama3.2"
+  base_url: "http://localhost:11434"  # Ollama default
+  # model_path: "C:/Models/llama-3.2-8b-instruct-q4_k_m.gguf"  # If using llama.cpp
+
+scheduler:
+  timezone: "Europe/Madrid"
+  jitter_minutes: 5  # Randomize cron times to avoid rate limits
+
+filters:
+  min_score: 70
+  max_applications_per_day: 10
+  exclude_keywords: ["Principal", "Director", "VP", "Head", "Chief"]
+  require_keywords: []  # Optional: must-have keywords
+
+notifications:
+  desktop: true
+  sound: true
+  webhook_url: ""  # Optional: Discord/Slack webhook
+
+dashboard:
+  theme: "dark"
+  refresh_seconds: 30
+  show_debug: false

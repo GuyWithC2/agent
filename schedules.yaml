@@ -1,0 +1,144 @@
+# Scheduler Configuration - When each workflow runs
+# Format: cron expression (minute hour day month day_of_week)
+# Jitter of +/- 5 minutes applied automatically
+
+workflows:
+  # A) Ridehailing/Delivery companies in Spain - Every 30 minutes
+  - name: "mobility_es"
+    display_name: "Ridehailing/Delivery (ES)"
+    cron: "*/30 * * * *"
+    enabled: true
+    config:
+      companies:
+        - "glovo"
+        - "uber_eats"
+        - "cabify"
+        - "bolt"
+        - "stuart"
+        - "just_eat"
+        - "deliveroo"
+        - "getir"
+        - "gorillas"
+      workflow_type: "mobility"
+      region: "ES"
+
+  # B) Europe mobility (excluding Spain) - Every 30 minutes
+  - name: "mobility_eu"
+    display_name: "Ridehailing/Delivery (EU)"
+    cron: "*/30 * * * *"
+    enabled: true
+    config:
+      companies:
+        - "uber"
+        - "bolt"
+        - "free_now"
+        - "wolt"
+        - "lieferando"
+        - "takeaway"
+        - "foodora"
+        - "delivery_hero"
+      workflow_type: "mobility"
+      region: "EU"
+      exclude_countries: ["ES"]
+      workplace_types: ["remote", "hybrid", "onsite"]
+
+  # C) Two-sided marketplaces in Spain - Every 12 hours
+  - name: "marketplace_es"
+    display_name: "Marketplaces (ES)"
+    cron: "0 */12 * * *"
+    enabled: true
+    config:
+      sources:
+        - "infojobs"
+        - "linkedin"
+        - "tecnoempleo"
+        - "malt"
+        - "domestika"
+        - "freelancer_es"
+      workflow_type: "marketplace"
+      region: "ES"
+      radius_km: 50
+
+  # D) Two-sided marketplaces in Europe - Every 12 hours
+  - name: "marketplace_eu"
+    display_name: "Marketplaces (EU)"
+    cron: "0 */12 * * *"
+    enabled: true
+    config:
+      sources:
+        - "eurojobs"
+        - "eures"
+        - "linkedin"
+        - "wellfound"
+        - "angel_list"
+        - "workinstartups"
+      workflow_type: "marketplace"
+      region: "EU"
+      exclude_countries: ["ES"]
+      workplace_types: ["remote", "hybrid", "onsite"]
+
+  # E) ETTs in Spain - Daily at 8 AM
+  - name: "ett_es"
+    display_name: "ETT Agencies (ES)"
+    cron: "0 8 * * *"
+    enabled: true
+    config:
+      agencies:
+        - "randstad"
+        - "adecco"
+        - "manpower"
+        - "ett_catalunya"
+        - "grupo_crit"
+        - "synergie"
+        - "gi_group"
+        - "kelly_services"
+      workflow_type: "ett"
+      region: "ES"
+      priority_areas: ["Moia", "Barcelona", "Tarragona"]
+      widen_distance: true
+
+  # F) DGT Learning - Daily at 7 AM
+  - name: "dgt_learning"
+    display_name: "DGT License Prep"
+    cron: "0 7 * * *"
+    enabled: true
+    config:
+      licenses: ["motorcycle", "car"]
+      sources: ["dgt_gob_es"]
+      quiz_mode: "exam_simulation"
+      topics:
+        - "road_signs"
+        - "crossways_roundabouts"
+        - "right_of_way"
+        - "size_weight_speed"
+        - "safety_signs"
+
+  # G) Spanish Learning - Daily at 9 AM
+  - name: "spanish_learning"
+    display_name: "Spanish A1→B1"
+    cron: "0 9 * * *"
+    enabled: true
+    config:
+      current_level: "A1"
+      target_level: "B2"
+      curriculum: "paul_mini_course"
+      known_topics:
+        - "er_ir_ar_verbs"
+        - "articles_un_una_el_la"
+        - "question_words"
+        - "estar_ser_irregulars"
+        - "hace_hoy_mucho_mas_muy"
+        - "months_days_counting"
+        - "present_tense"
+      focus: "speaking_fluency"
+      practice_duration_minutes: 30
+
+  # Application Tracking - Continuous (event-driven)
+  - name: "application_tracking"
+    display_name: "Application Tracker"
+    cron: "*/15 * * * *"
+    enabled: true
+    config:
+      check_status: true
+      follow_up_days: 7
+      auto_remind: true
