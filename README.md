@@ -24,7 +24,7 @@ A fully local, token-efficient job hunting and learning platform that runs on yo
 
 ### Installation
 ```bash
-cd C:\Users\Samina\Documents\agent
+cd agent
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
@@ -34,7 +34,7 @@ pip install -r requirements.txt
 Edit `config.yaml` with your details:
 ```yaml
 resume:
-  path: "C:/Users/Samina/Documents/resume.pdf"
+  path: "./resume.pdf"
   experience_years: 5
   min_salary_eur: 40000
 
