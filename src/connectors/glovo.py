@@ -185,19 +185,6 @@ class UberEatsConnector(BaseConnector):
             return jobs
         return []
 
-    def _is_spain_location(self, location: str) -> bool:
-        spain_cities = ["madrid", "barcelona", "valencia", "sevilla", "zaragoza", "malaga",
-                        "moia", "vic", "manresa", "tarragona", "mataro", "vilafranca"]
-        return any(city in location.lower() for city in spain_cities)
-
-    def _detect_workplace(self, job: Dict) -> str:
-        content = job.get("content", "").lower() if isinstance(job.get("content"), str) else ""
-        if "remote" in content:
-            return "remote"
-        elif "hybrid" in content:
-            return "hybrid"
-        return "onsite"
-
 
 class DeliverooConnector(BaseConnector):
     """Connector for Deliveroo careers - uses Greenhouse board 'deliveroo'."""
@@ -231,27 +218,6 @@ class DeliverooConnector(BaseConnector):
             })
 
         return jobs
-
-    def _is_spain_location(self, location: str) -> bool:
-        spain_keywords = ["spain", "españa", "madrid", "barcelona", "valencia", "sevilla",
-                          "zaragoza", "malaga", "murcia", "palma", "las palmas", "bilbao",
-                          "alicante", "cordoba", "valladolid", "vigo", "gijon", "hospitalet",
-                          "vitoria", "la coruna", "granada", "elche", "oviedo", "badalona",
-                          "cartagena", "terrassa", "jaen", "sabadell", "mostoles", "alcala",
-                          "fuenlabrada", "leganes", "gijon", "pamplona", "almeria", "santander",
-                          "castellon", "burgos", "albacete", "salamanca", "logrono", "huelva",
-                          "marbella", "lerida", "tarragona", "mataro", "dos hermanas", "torrevieja",
-                          "moia", "vic", "manresa", "igualada", "vilafranca", "sant cugat"]
-        location_lower = location.lower()
-        return any(kw in location_lower for kw in spain_keywords)
-
-    def _detect_workplace(self, job: Dict) -> str:
-        content = job.get("content", "").lower()
-        if "remote" in content:
-            return "remote"
-        elif "hybrid" in content:
-            return "hybrid"
-        return "onsite"
 
 
 class LyftConnector(BaseConnector):
@@ -287,26 +253,6 @@ class LyftConnector(BaseConnector):
 
         return jobs
 
-    def _is_spain_location(self, location: str) -> bool:
-        spain_keywords = ["spain", "españa", "madrid", "barcelona", "valencia", "sevilla",
-                          "zaragoza", "malaga", "murcia", "palma", "las palmas", "bilbao",
-                          "alicante", "cordoba", "valladolid", "vigo", "gijon", "hospitalet",
-                          "vitoria", "la coruna", "granada", "elche", "oviedo", "badalona",
-                          "cartagena", "terrassa", "jaen", "sabadell", "mostoles", "alcala",
-                          "fuenlabrada", "leganes", "gijon", "pamplona", "almeria", "santander",
-                          "castellon", "burgos", "albacete", "salamanca", "logrono", "huelva",
-                          "marbella", "lerida", "tarragona", "mataro", "dos hermanas", "torrevieja"]
-        location_lower = location.lower()
-        return any(kw in location_lower for kw in spain_keywords)
-
-    def _detect_workplace(self, job: Dict) -> str:
-        content = job.get("content", "").lower()
-        if "remote" in content:
-            return "remote"
-        elif "hybrid" in content:
-            return "hybrid"
-        return "onsite"
-
 
 class ViaConnector(BaseConnector):
     """Connector for Via careers - uses Greenhouse board 'via'."""
@@ -339,26 +285,6 @@ class ViaConnector(BaseConnector):
             })
 
         return jobs
-
-    def _is_spain_location(self, location: str) -> bool:
-        spain_keywords = ["spain", "españa", "madrid", "barcelona", "valencia", "sevilla",
-                          "zaragoza", "malaga", "murcia", "palma", "las palmas", "bilbao",
-                          "alicante", "cordoba", "valladolid", "vigo", "gijon", "hospitalet",
-                          "vitoria", "la coruna", "granada", "elche", "oviedo", "badalona",
-                          "cartagena", "terrassa", "jaen", "sabadell", "mostoles", "alcala",
-                          "fuenlabrada", "leganes", "gijon", "pamplona", "almeria", "santander",
-                          "castellon", "burgos", "albacete", "salamanca", "logrono", "huelva",
-                          "marbella", "lerida", "tarragona", "mataro", "dos hermanas", "torrevieja"]
-        location_lower = location.lower()
-        return any(kw in location_lower for kw in spain_keywords)
-
-    def _detect_workplace(self, job: Dict) -> str:
-        content = job.get("content", "").lower()
-        if "remote" in content:
-            return "remote"
-        elif "hybrid" in content:
-            return "hybrid"
-        return "onsite"
 
 
 class StuartConnector(BaseConnector):
@@ -395,26 +321,6 @@ class StuartConnector(BaseConnector):
 
         return jobs
 
-    def _is_spain_location(self, location: str) -> bool:
-        spain_keywords = ["spain", "españa", "madrid", "barcelona", "valencia", "sevilla",
-                          "zaragoza", "malaga", "murcia", "palma", "las palmas", "bilbao",
-                          "alicante", "cordoba", "valladolid", "vigo", "gijon", "hospitalet",
-                          "vitoria", "la coruna", "granada", "elche", "oviedo", "badalona",
-                          "cartagena", "terrassa", "jaen", "sabadell", "mostoles", "alcala",
-                          "fuenlabrada", "leganes", "gijon", "pamplona", "almeria", "santander",
-                          "castellon", "burgos", "albacete", "salamanca", "logrono", "huelva",
-                          "marbella", "lerida", "tarragona", "mataro", "dos hermanas", "torrevieja"]
-        location_lower = location.lower()
-        return any(kw in location_lower for kw in spain_keywords)
-
-    def _detect_workplace(self, job: Dict) -> str:
-        content = job.get("content", "").lower()
-        if "remote" in content:
-            return "remote"
-        elif "hybrid" in content:
-            return "hybrid"
-        return "onsite"
-
 
 class GetirConnector(BaseConnector):
     """Connector for Getir careers - uses Greenhouse board 'getir'."""
@@ -447,26 +353,6 @@ class GetirConnector(BaseConnector):
             })
 
         return jobs
-
-    def _is_spain_location(self, location: str) -> bool:
-        spain_keywords = ["spain", "españa", "madrid", "barcelona", "valencia", "sevilla",
-                          "zaragoza", "malaga", "murcia", "palma", "las palmas", "bilbao",
-                          "alicante", "cordoba", "valladolid", "vigo", "gijon", "hospitalet",
-                          "vitoria", "la coruna", "granada", "elche", "oviedo", "badalona",
-                          "cartagena", "terrassa", "jaen", "sabadell", "mostoles", "alcala",
-                          "fuenlabrada", "leganes", "gijon", "pamplona", "almeria", "santander",
-                          "castellon", "burgos", "albacete", "salamanca", "logrono", "huelva",
-                          "marbella", "lerida", "tarragona", "mataro", "dos hermanas", "torrevieja"]
-        location_lower = location.lower()
-        return any(kw in location_lower for kw in spain_keywords)
-
-    def _detect_workplace(self, job: Dict) -> str:
-        content = job.get("content", "").lower()
-        if "remote" in content:
-            return "remote"
-        elif "hybrid" in content:
-            return "hybrid"
-        return "onsite"
 
 
 class GorillasConnector(BaseConnector):
@@ -527,12 +413,36 @@ class InfoJobsConnector(BaseConnector):
 
     def fetch_jobs(self) -> List[Dict[str, Any]]:
         from urllib.parse import quote
-        keywords = ["backend", "fullstack", "devops", "python", "java", "javascript", "react", "node"]
+        # Use dynamic keywords from config
+        resume_cfg = self.config.get("resume", {})
+        preferred_roles = resume_cfg.get("preferred_roles", [])
+        # Derive keywords from preferred roles
+        role_keywords = []
+        for role in self.config.get("preferred_roles", []):
+            role_lower = role.lower()
+            if "operations" in role_lower:
+                role_keywords.extend(["operations", "supply chain", "logistics", "vendor management"])
+            elif "supply chain" in role_lower:
+                role_keywords.extend(["supply chain", "procurement", "logistics", "vendor management"])
+            elif "project manager" in role_lower:
+                role_keywords.extend(["project manager", "program manager", "project lead"])
+            elif "business analyst" in role_lower:
+                role_keywords.extend(["business analyst", "data analyst", "analytics"])
+            elif "data analyst" in role_lower:
+                role_keywords.extend(["data analyst", "sql", "python", "analytics"])
+            elif "project" in role_lower:
+                role_keywords.extend(["project manager", "program manager", "project lead"])
+            # Fallback to some general keywords
+            if not role_keywords:
+                role_keywords = ["operations", "supply chain", "project manager", "business analyst", "data analyst"]
+        
+        # Deduplicate keywords
+        keywords = list(dict.fromkeys(role_keywords))
         location = "barcelona"
         all_jobs = []
 
         for kw in keywords:
-            rss_url = f"https://www.infojobs.net/rss.ij?keyword={quote(kw)}&location={quote(location)}&radius=50"
+            rss_url = f"https://www.infojobs.net/rss.ij?keyword={quote(kw)}&location={quote('barcelona')}&radius=50"
             jobs = self._fetch_rss(rss_url)
             all_jobs.extend(jobs)
 
@@ -576,7 +486,28 @@ class TecnoempleoConnector(BaseConnector):
 
     def fetch_jobs(self) -> List[Dict[str, Any]]:
         from urllib.parse import quote
-        keywords = ["backend", "fullstack", "devops", "python", "java", "javascript", "react", "node"]
+        # Use dynamic keywords from config
+        role_keywords = []
+        for role in self.config.get("preferred_roles", []):
+            role_lower = role.lower()
+            if "operations" in role_lower:
+                role_keywords.extend(["operations", "supply chain", "logistics", "vendor management"])
+            elif "supply chain" in role_lower:
+                role_keywords.extend(["supply chain", "procurement", "logistics", "vendor management"])
+            elif "project manager" in role_lower:
+                role_keywords.extend(["project manager", "program manager", "project lead"])
+            elif "business analyst" in role_lower:
+                role_keywords.extend(["business analyst", "data analyst", "analytics"])
+            elif "data analyst" in role_lower:
+                role_keywords.extend(["data analyst", "sql", "python", "analytics"])
+            elif "project" in role_lower:
+                role_keywords.extend(["project manager", "program manager", "project lead"])
+        # Fallback to some general keywords
+        if not role_keywords:
+            role_keywords = ["operations", "supply chain", "project manager", "business analyst", "data analyst"]
+        
+        # Deduplicate keywords
+        keywords = list(dict.fromkeys(role_keywords))
         location = "barcelona"
         all_jobs = []
 

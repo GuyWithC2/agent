@@ -3,6 +3,7 @@ Intelligence Module - Job scoring, resume tailoring, semantic matching.
 Uses local LLM (Ollama/llama.cpp) for final assessment.
 """
 import json
+import re
 import structlog
 from typing import List, Dict, Any, Optional
 from datetime import datetime
@@ -16,14 +17,25 @@ from src.config import load_config
 logger = structlog.get_logger()
 
 
+def redact_pii(text: str) -> str:
+    """Strip email addresses and phone numbers from text before sending to LLM."""
+    # Email regex
+    text = re.sub(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b', '[EMAIL REDACTED]', text)
+    # Phone regex (various formats)
+    text = re.sub(r'(\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}', '[PHONE REDACTED]', text)
+    return text
+
+
 class JobScorer:
     """Multi-stage job scoring: rules -> vector similarity -> LLM."""
 
     def __init__(self, config: Dict[str, Any]):
         self.config = config
         self.min_score = config.get("filters", {}).get("min_score", 70)
-        self.resume_skills = config.get("resume_skills", [])
-        self.preferred_roles = config.get("preferred_roles", [])
+        # Read from nested resume config
+        resume_cfg = config.get("resume", {})
+        self.resume_skills = resume_cfg.get("skills", [])
+        self.preferred_roles = resume_cfg.get("preferred_roles", [])
         self.exclude_keywords = config.get("filters", {}).get("exclude_keywords", [])
         self.require_keywords = config.get("filters", {}).get("require_keywords", [])
         self.llm = LLMClient()
@@ -58,8 +70,11 @@ class JobScorer:
 
         verdict = "GO" if final_score >= self.min_score else "NO_GO"
 
+        # Attach final_score to job dict for _build_result to pick up
+        job["final_score"] = final_score
+
         return self._build_result(job, rule_score, vector_score, llm_score, verdict,
-                                llm_reasoning, matched, missing)
+                                 llm_reasoning, matched, missing)
 
     def _rule_score(self, job: Dict) -> tuple:
         """Deterministic rule-based scoring (0-100)."""
@@ -138,7 +153,7 @@ Title: {job.get('title')}
 Company: {job.get('company', 'Unknown')}
 Location: {job.get('location')}
 Workplace: {job.get('workplace_type')}
-Description: {job.get('description', '')[:2000]}
+Description: {redact_pii(job.get('description', '')[:2000])}
 
 CANDIDATE:
 Skills: {', '.join(self.resume_skills[:20])}
@@ -163,7 +178,7 @@ Return JSON only: {{"score": 0-100, "reasoning": "brief explanation"}}"""
                      verdict: str, reasoning: str, matched: List, missing: List) -> Dict:
         return {
             "job_id": job.get("id"),
-            "score": llm,
+            "score": job.get("final_score", 0),  # Use final_score as the main score
             "rule_score": rule,
             "vector_score": vector,
             "llm_score": llm,
@@ -245,7 +260,7 @@ def score_jobs(region: str = "ES", workflow_type: str = "mobility", limit: int =
 def tailor_resume(job_id: int) -> Dict[str, str]:
     """Generate tailored resume and cover letter for a specific job."""
     from src.config import load_config
-    from src.utils.llm_client import LLMClient
+    from src.utils import LLMClient
     from src.utils import parse_resume
 
     config = load_config()
@@ -266,6 +281,7 @@ def tailor_resume(job_id: int) -> Dict[str, str]:
 
     resume_path = config["resume"]["path"]
     resume_text = parse_resume(resume_path)
+    resume_text = redact_pii(resume_text)  # Strip PII before sending to LLM
 
     matched = json.loads(job["matched_skills"]) if job["matched_skills"] else []
     missing = json.loads(job["missing_skills"]) if job["missing_skills"] else []

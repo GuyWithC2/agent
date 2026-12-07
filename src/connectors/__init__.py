@@ -184,6 +184,29 @@ class BaseConnector(ABC):
             raise
 
 
+    def _is_spain_location(self, location: str) -> bool:
+        """Check if location is in Spain."""
+        spain_keywords = ["spain", "españa", "madrid", "barcelona", "valencia", "sevilla",
+                          "zaragoza", "malaga", "murcia", "palma", "las palmas", "bilbao",
+                          "alicante", "cordoba", "valladolid", "vigo", "gijon", "hospitalet",
+                          "vitoria", "la coruna", "granada", "elche", "oviedo", "badalona",
+                          "cartagena", "terrassa", "jaen", "sabadell", "mostoles", "alcala",
+                          "fuenlabrada", "leganes", "gijon", "pamplona", "almeria", "santander",
+                          "castellon", "burgos", "albacete", "salamanca", "logrono", "huelva",
+                          "marbella", "lerida", "tarragona", "mataro", "dos hermanas", "torrevieja"]
+        location_lower = location.lower()
+        return any(kw in location_lower for kw in spain_keywords)
+
+    def _detect_workplace(self, job: Dict) -> str:
+        """Detect workplace type from job data."""
+        content = job.get("description", "").lower() or job.get("content", "").lower() or job.get("descriptionPlain", "").lower() or job.get("jobDescription", "").lower()
+        if any(kw in content for kw in ["remote", "remoto", "teletrabajo", "work from home"]):
+            return "remote"
+        elif any(kw in content for kw in ["hybrid", "híbrido", "flexible"]):
+            return "hybrid"
+        return "onsite"
+
+
 class RSSConnector(BaseConnector):
     """Connector for RSS/Atom feeds."""
 
@@ -303,6 +326,7 @@ def get_connector(company_name: str) -> BaseConnector:
 
     conn_class = connectors.get(company_name)
     if not conn_class:
+        logger.warning("connector_not_found", company=company_name)
         raise ValueError(f"No connector for {company_name}")
 
     conn = get_db()
@@ -310,6 +334,7 @@ def get_connector(company_name: str) -> BaseConnector:
     conn.close()
 
     if not config_row:
+        logger.warning("company_not_in_db", company=company_name)
         raise ValueError(f"Company {company_name} not in database")
 
     config = dict(config_row)

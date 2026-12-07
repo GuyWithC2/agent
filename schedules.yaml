@@ -33,10 +33,10 @@ workflows:
     config:
       companies:
         - "uber"
-        - "free_now"
+        - "freenow"
         - "wolt"
         - "lieferando"
-        - "takeaway"
+        - "just_eat_takeaway"
         - "foodora"
         - "delivery_hero"
       workflow_type: "mobility"

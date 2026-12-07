@@ -58,37 +58,161 @@ DGT_CATEGORIES = {
     }
 }
 
+# Real DGT Questions (sample of official-style questions)
+DGT_QUESTIONS = {
+    "motorcycle": [
+        {
+            "category": "road_signs",
+            "subcategory": "warning_signs",
+            "question": "¿Qué indica una señal triangular con fondo blanco y borde rojo?",
+            "options": ["Peligro", "Obligación", "Prohibición", "Información"],
+            "correct": 0,
+            "explanation": "Las señales triangulares con fondo blanco y borde rojo indican peligro.",
+            "difficulty": 1
+        },
+        {
+            "category": "road_signs",
+            "subcategory": "regulatory_signs",
+            "question": "Una señal circular con fondo azul y símbolo blanco indica:",
+            "options": ["Prohibición", "Obligación", "Peligro", "Información"],
+            "correct": 1,
+            "explanation": "Las señales circulares azules indican obligación.",
+            "difficulty": 1
+        },
+        {
+            "category": "crossways_roundabouts",
+            "subcategory": "roundabouts",
+            "question": "En una glorieta, ¿quién tiene preferencia?",
+            "options": ["El que entra", "El que ya circula", "El más rápido", "El más grande"],
+            "correct": 1,
+            "explanation": "En las glorietas tiene preferencia quien ya circula por ella.",
+            "difficulty": 1
+        },
+        {
+            "category": "crossways_roundabouts",
+            "subcategory": "crossways",
+            "question": "En un cruce sin señalización, ¿quién tiene preferencia?",
+            "options": ["El que viene por la derecha", "El que viene por la izquierda", "El más rápido", "El que pita primero"],
+            "correct": 0,
+            "explanation": "En cruces sin señalización, tiene preferencia quien viene por la derecha.",
+            "difficulty": 2
+        },
+        {
+            "category": "right_of_way",
+            "subcategory": "priority",
+            "question": "¿Qué vehículo tiene preferencia en una rotonda?",
+            "options": ["El que entra", "El que sale", "El que ya circula", "El más rápido"],
+            "correct": 2,
+            "explanation": "En rotondas, tiene preferencia quien ya circula por ella.",
+            "difficulty": 1
+        },
+        {
+            "category": "size_weight_speed",
+            "subcategory": "speed_limits",
+            "question": "Límite de velocidad genérico para motocicletas en vía urbana:",
+            "options": ["30 km/h", "50 km/h", "70 km/h", "90 km/h"],
+            "correct": 1,
+            "explanation": "El límite genérico en vía urbana es 50 km/h salvo señalización distinta.",
+            "difficulty": 2
+        },
+        {
+            "category": "size_weight_speed",
+            "subcategory": "dimensions",
+            "question": "Longitud máxima de una motocicleta con sidecar:",
+            "options": ["2,5 m", "3,0 m", "3,5 m", "4,0 m"],
+            "correct": 1,
+            "explanation": "La longitud máxima permitida es 3,0 metros.",
+            "difficulty": 3
+        },
+        {
+            "category": "safety_signs",
+            "subcategory": "helmet_lights",
+            "question": "El casco de motocicleta debe ser:",
+            "options": ["Homologado", "De color brillante", "De cuero", "Opcional en ciudad"],
+            "correct": 0,
+            "explanation": "El casco debe estar homologado según normativa vigente.",
+            "difficulty": 1
+        },
+    ],
+    "car": [
+        {
+            "category": "road_signs",
+            "subcategory": "warning_signs",
+            "question": "Una señal triangular con fondo blanco y borde rojo advierte de:",
+            "options": ["Peligro", "Obligación", "Prohibición", "Información"],
+            "correct": 0,
+            "explanation": "Las señales triangulares rojas advierten de peligro.",
+            "difficulty": 1
+        },
+        {
+            "category": "road_signs",
+            "subcategory": "regulatory_signs",
+            "question": "Señal circular roja con fondo blanco y una línea horizontal negra significa:",
+            "options": ["Prohibido adelantar", "Prohibido girar", "Prohibido el paso", "Velocidad máxima"],
+            "correct": 2,
+            "explanation": "Señal de prohibición de paso a todo vehículo.",
+            "difficulty": 2
+        },
+        {
+            "category": "crossways_roundabouts",
+            "subcategory": "roundabouts",
+            "question": "En glorieta, el carril derecho se usa para:",
+            "options": ["Salir en la primera salida", "Circular a alta velocidad", "Adelantar", "Parar"],
+            "correct": 0,
+            "explanation": "El carril derecho es para tomar la primera salida.",
+            "difficulty": 2
+        },
+        {
+            "category": "size_weight_speed",
+            "subcategory": "speed_limits",
+            "question": "Límite de velocidad en autopista para turismos:",
+            "options": ["100 km/h", "120 km/h", "130 km/h", "140 km/h"],
+            "correct": 1,
+            "explanation": "Límite genérico en autopista es 120 km/h.",
+            "difficulty": 1
+        },
+        {
+            "category": "safety_signs",
+            "subcategory": "seatbelt_alcohol",
+            "question": "Tasa máxima de alcohol en sangre para conductores noveles:",
+            "options": ["0,15 g/l", "0,25 g/l", "0,30 g/l", "0,50 g/l"],
+            "correct": 0,
+            "explanation": "Para conductores noveles y profesionales, el límite es 0,15 g/l.",
+            "difficulty": 2
+        },
+    ]
+}
+
 
 def fetch_dgt_questions(license_type: str) -> int:
     """
     Fetch/update DGT questions from official source.
     Note: Real implementation would scrape DGT website or use official API.
-    For now, ensures category structure exists.
+    For now, seeds realistic official-style questions.
     """
     conn = get_db()
 
-    categories = DGT_CATEGORIES.get(license_type, {})
+    questions = DGT_QUESTIONS.get(license_type, [])
     count = 0
 
-    for category, subcats in categories.items():
-        for subcategory, description in subcats.items():
-            # Check if category header exists
-            existing = conn.execute("""
-                SELECT id FROM dgt_questions
-                WHERE license_type = ? AND category = ? AND subcategory = ?
-                AND question_text = 'CATEGORY_HEADER'
-            """, (license_type, category, subcategory)).fetchone()
+    for q in questions:
+        # Check if question already exists
+        existing = conn.execute("""
+            SELECT id FROM dgt_questions
+            WHERE license_type = ? AND category = ? AND subcategory = ? AND question_text = ?
+        """, (license_type, q["category"], q["subcategory"], q["question"])).fetchone()
 
-            if not existing:
-                conn.execute("""
-                    INSERT INTO dgt_questions (license_type, category, subcategory, question_text, options, correct_answer, explanation, difficulty, is_official)
-                    VALUES (?, ?, ?, 'CATEGORY_HEADER', '[]', -1, ?, 1, 1)
-                """, (license_type, category, subcategory, description))
-                count += 1
+        if not existing:
+            conn.execute("""
+                INSERT INTO dgt_questions (license_type, category, subcategory, question_text, options, correct_answer, explanation, difficulty, is_official)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (license_type, q["category"], q["subcategory"], q["question"],
+                  json.dumps(q["options"]), q["correct"], q["explanation"], q["difficulty"], 1))
+            count += 1
 
     conn.commit()
     conn.close()
-    logger.info("dgt_categories_ensured", license_type=license_type, count=count)
+    logger.info("dgt_questions_seeded", license_type=license_type, count=count)
     return count
 
 

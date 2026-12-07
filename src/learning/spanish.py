@@ -155,6 +155,98 @@ USER_KNOWN = {
     ],
 }
 
+# A1/A2 Starter Vocabulary (30+ entries)
+STARTER_VOCAB = [
+    # Greetings & Basics
+    ("hola", "hello", "greetings_farewells", "basic_greetings", "A1", None, None, "Hola, ¿cómo estás?", None),
+    ("adiós", "goodbye", "greetings_farewells", "basic_greetings", "A1", None, None, "Adiós, hasta luego.", None),
+    ("gracias", "thank you", "greetings_farewells", "basic_greetings", "A1", None, None, "Gracias por tu ayuda.", None),
+    ("por favor", "please", "greetings_farewells", "basic_greetings", "A1", None, None, "Un café, por favor.", None),
+    ("sí", "yes", "greetings_farewells", "basic_greetings", "A1", None, None, "Sí, quiero.", None),
+    ("no", "no", "greetings_farewells", "basic_greetings", "A1", None, None, "No, gracias.", None),
+    # Personal Info
+    ("yo", "I", "personal_info", "pronouns", "A1", None, None, "Yo soy ingeniero.", None),
+    ("tú", "you", "personal_info", "pronouns", "A1", None, None, "¿Tú qué haces?", None),
+    ("él", "he", "personal_info", "pronouns", "A1", None, None, "Él trabaja.", None),
+    ("ella", "she", "personal_info", "pronouns", "A1", None, None, "Ella estudia.", None),
+    ("nosotros", "we", "personal_info", "pronouns", "A1", None, None, "Nosotros comemos.", None),
+    # Verbs (ER/IR/AR)
+    ("hablar", "to speak", "verbs", "ar_verbs", "A1", None, '{"present": {"yo": "hablo", "tú": "hablas", "él": "habla", "nosotros": "hablamos", "vosotros": "habláis", "ellos": "hablan"}}', "Hablo español", None),
+    ("comer", "to eat", "verbs", "er_verbs", "A1", None, '{"present": {"yo": "como", "tú": "comes", "él": "come", "nosotros": "comemos", "vosotros": "coméis", "ellos": "comen"}}', "Como manzanas", None),
+    ("vivir", "to live", "verbs", "ir_verbs", "A1", None, '{"present": {"yo": "vivo", "tú": "vives", "él": "vive", "nosotros": "vivimos", "vosotros": "vivís", "ellos": "viven"}}', "Vivo en Barcelona", None),
+    ("ser", "to be (permanent)", "verbs", "irregular_ser", "A1", None, '{"present": {"yo": "soy", "tú": "eres", "él": "es", "nosotros": "somos", "vosotros": "sois", "ellos": "son"}}', "Soy ingeniero", None),
+    ("estar", "to be (temporary)", "verbs", "irregular_estar", "A1", None, '{"present": {"yo": "estoy", "tú": "estás", "él": "está", "nosotros": "estamos", "vosotros": "estáis", "ellos": "están"}}', "Estoy bien", None),
+    ("hacer", "to do/make", "verbs", "irregular_hacer", "A1", None, '{"present": {"yo": "hago", "tú": "haces", "él": "hace", "nosotros": "hacemos", "vosotros": "hacéis", "ellos": "hacen"}}', "Hago ejercicio", None),
+    ("tener", "to have", "verbs", "irregular_tener", "A1", None, '{"present": {"yo": "tengo", "tú": "tienes", "él": "tiene", "nosotros": "tenemos", "vosotros": "tenéis", "ellos": "tienen"}}', "Tengo trabajo", None),
+    ("ir", "to go", "verbs", "irregular_ir", "A1", None, '{"present": {"yo": "voy", "tú": "vas", "él": "va", "nosotros": "vamos", "vosotros": "vais", "ellos": "van"}}', "Voy a Barcelona", None),
+    # Articles
+    ("un", "a/an (masc)", "articles", "indefinite", "A1", "m", None, "Un libro", None),
+    ("una", "a/an (fem)", "articles", "indefinite", "A1", "f", None, "Una casa", None),
+    ("el", "the (masc)", "articles", "definite", "A1", "m", None, "El coche", None),
+    ("la", "the (fem)", "articles", "definite", "A1", "f", None, "La mesa", None),
+    ("los", "the (masc pl)", "articles", "definite", "A1", "m", None, "Los libros", None),
+    ("las", "the (fem pl)", "articles", "definite", "A1", "f", None, "Las casas", None),
+    # Question Words
+    ("qué", "what", "questions", "question_words", "A1", None, None, "¿Qué haces?", None),
+    ("quién", "who", "questions", "question_words", "A1", None, None, "¿Quién es?", None),
+    ("dónde", "where", "questions", "question_words", "A1", None, None, "¿Dónde vives?", None),
+    ("cómo", "how", "questions", "question_words", "A1", None, None, "¿Cómo estás?", None),
+    ("cuál", "which", "questions", "question_words", "A1", None, None, "¿Cuál prefieres?", None),
+    ("cuánto", "how much", "questions", "question_words", "A1", "m", None, "¿Cuánto cuesta?", None),
+    ("cuánta", "how much (fem)", "questions", "question_words", "A1", "f", None, "¿Cuánta agua?", None),
+    ("cuántos", "how many (masc pl)", "questions", "question_words", "A1", "m", None, "¿Cuántos libros?", None),
+    ("cuántas", "how many (fem pl)", "questions", "question_words", "A1", "f", None, "¿Cuántas casas?", None),
+    # Time expressions
+    ("hace", "ago / makes", "time", "hace", "A1", None, None, "Hace dos días", None),
+    ("hoy", "today", "time", "hoy", "A1", None, None, "Hoy trabajo", None),
+    ("mucho", "a lot / much", "quantity", "mucho", "A1", None, None, "Mucho trabajo", None),
+    ("más", "more", "quantity", "mas", "A1", None, None, "Más dinero", None),
+    ("muy", "very", "intensifier", "muy", "A1", None, None, "Muy bien", None),
+    # Months
+    ("enero", "January", "time", "months", "A1", "m", None, "En enero", None),
+    ("febrero", "February", "time", "months", "A1", "m", None, "En febrero", None),
+    ("marzo", "March", "time", "months", "A1", "m", None, "En marzo", None),
+    ("abril", "April", "time", "months", "A1", "m", None, "En abril", None),
+    ("mayo", "May", "time", "months", "A1", "m", None, "En mayo", None),
+    ("junio", "June", "time", "months", "A1", "m", None, "En junio", None),
+    ("julio", "July", "time", "months", "A1", "m", None, "En julio", None),
+    ("agosto", "August", "time", "months", "A1", "m", None, "En agosto", None),
+    ("septiembre", "September", "time", "months", "A1", "m", None, "En septiembre", None),
+    ("octubre", "October", "time", "months", "A1", "m", None, "En octubre", None),
+    ("noviembre", "November", "time", "months", "A1", "m", None, "En noviembre", None),
+    ("diciembre", "December", "time", "months", "A1", "m", None, "En diciembre", None),
+    # Days
+    ("lunes", "Monday", "time", "days", "A1", "m", None, "El lunes", None),
+    ("martes", "Tuesday", "time", "days", "A1", "m", None, "El martes", None),
+    ("miércoles", "Wednesday", "time", "days", "A1", "m", None, "El miércoles", None),
+    ("jueves", "Thursday", "time", "days", "A1", "m", None, "El jueves", None),
+    ("viernes", "Friday", "time", "days", "A1", "m", None, "El viernes", None),
+    ("sábado", "Saturday", "time", "days", "A1", "m", None, "El sábado", None),
+    ("domingo", "Sunday", "time", "days", "A1", "m", None, "El domingo", None),
+    # Numbers
+    ("uno", "one", "numbers", "counting", "A1", "m", None, "Uno, dos, tres", None),
+    ("dos", "two", "numbers", "counting", "A1", None, None, "Dos libros", None),
+    ("tres", "three", "numbers", "counting", "A1", None, None, "Tres casas", None),
+]
+
+
+def seed_spanish_vocab():
+    """Seed Spanish vocabulary if table is empty."""
+    conn = get_db()
+    count = conn.execute("SELECT COUNT(*) FROM spanish_vocab").fetchone()[0]
+    if count == 0:
+        for v in STARTER_VOCAB:
+            conn.execute("""
+                INSERT OR IGNORE INTO spanish_vocab (spanish, english, category, subcategory, level, gender, conjugation, example_sentence, audio_url)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, v)
+        conn.commit()
+        conn.close()
+        logger.info("spanish_vocab_seeded", count=len(STARTER_VOCAB))
+        return len(STARTER_VOCAB)
+    conn.close()
+    return 0
+
 
 def generate_daily_practice(level: str, focus: str, duration_minutes: int) -> List[Dict]:
     """Generate daily practice exercises based on level and focus."""
@@ -351,20 +443,28 @@ def log_practice_session(session_type: str, level: str, duration_minutes: int,
     conn = get_db()
     today = date.today().isoformat()
 
+    # Ensure today's row exists
+    update_streak()
+
     conn.execute("""
         INSERT INTO spanish_sessions (session_type, level, duration_seconds, exercises_completed, correct_count, total_count, notes)
         VALUES (?, ?, ?, ?, ?, ?, ?)
     """, (session_type, level, duration_minutes * 60, exercises, correct, total, notes))
 
-    # Update daily progress
-    if session_type == "speaking":
+    # Update daily progress - match both naming conventions
+    if session_type in ("speaking", "speaking_fluency"):
         conn.execute("""
             UPDATE spanish_progress SET speaking_minutes = speaking_minutes + ?
             WHERE date = ?
         """, (duration_minutes, today))
-    elif session_type == "vocab":
+    elif session_type in ("vocab", "vocab_review"):
         conn.execute("""
             UPDATE spanish_progress SET vocab_reviewed = vocab_reviewed + ?
+            WHERE date = ?
+        """, (exercises, today))
+    elif session_type == "grammar":
+        conn.execute("""
+            UPDATE spanish_progress SET grammar_exercises = grammar_exercises + ?
             WHERE date = ?
         """, (exercises, today))
 

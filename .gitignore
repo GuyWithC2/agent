@@ -16,6 +16,7 @@ data/*.sqlite-*
 .env
 .env.local
 .env.*.local
+config.yaml
 
 # IDE
 .vscode/
