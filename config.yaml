@@ -1,6 +1,6 @@
 # User Configuration - Edit this file with your details
 resume:
-  path: "C:/Users/Samina/Documents/agent/Abrar_Hussain_Resume_2026.pdf"
+  path: "./resume.pdf"
   skills: []  # Auto-extracted from resume
   experience_years: 10
   preferred_roles:
@@ -23,7 +23,7 @@ location:
   city: "Moia"
   province: "Barcelona"
   country: "Spain"
-  radius_km: 50
+  radius_km: 80
   widen_to: ["Barcelona", "Tarragona"]
 
 llm:

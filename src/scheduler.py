@@ -2,6 +2,7 @@
 APScheduler Setup - Background job scheduler with SQLite persistence.
 Runs all workflows on their defined cron schedules.
 """
+import random
 import yaml
 from pathlib import Path
 from datetime import datetime
@@ -80,7 +81,6 @@ class JobScheduler:
         # Add jitter to minute if it's a simple */N pattern
         if minute.startswith("*/"):
             base = int(minute[2:])
-            import random
             minute = str(random.randint(0, base - 1)) + f"/{base}"
 
         trigger = {
@@ -135,22 +135,22 @@ class JobScheduler:
             self.scheduler.shutdown(wait=True)
             logger.info("scheduler_stopped")
 
-def get_job_status(self) -> list:
-    """Get status of all scheduled jobs."""
-    if not self.scheduler:
-        return []
-    jobs = []
-    try:
-        for job in self.scheduler.get_jobs():
-            jobs.append({
-                "id": job.id,
-                "name": job.name,
-                "next_run": job.next_run_time.isoformat() if job.next_run_time else None,
-                "trigger": str(job.trigger)
-            })
-    except Exception:
-        pass
-    return jobs
+    def get_job_status(self) -> list:
+        """Get status of all scheduled jobs."""
+        if not self.scheduler:
+            return []
+        jobs = []
+        try:
+            for job in self.scheduler.get_jobs():
+                jobs.append({
+                    "id": job.id,
+                    "name": job.name,
+                    "next_run": job.next_run_time.isoformat() if job.next_run_time else None,
+                    "trigger": str(job.trigger)
+                })
+        except Exception:
+            pass
+        return jobs
 
     def trigger_now(self, workflow_name: str):
         """Manually trigger a workflow immediately."""

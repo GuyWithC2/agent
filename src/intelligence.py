@@ -72,7 +72,6 @@ class JobScorer:
             if role.lower() in title_lower:
                 score += 15
                 details.append(f"Title matches preferred role: {role}")
-                break
 
         # Exclude keywords (Senior, Lead, etc.)
         for kw in self.exclude_keywords:
@@ -207,6 +206,10 @@ def score_jobs(region: str = "ES", workflow_type: str = "mobility", limit: int =
         result = scorer.score_job(job_dict)
 
         # Save score
+        matched_skills_json = json.dumps(result["matched_skills"])
+        missing_skills_json = json.dumps(result["missing_skills"])
+        reasoning_str = str(result["reasoning"])
+        
         conn.execute("""
             INSERT INTO job_scores (job_id, score, rule_score, vector_score, llm_score,
                                    verdict, reasoning, matched_skills, missing_skills)
@@ -218,7 +221,7 @@ def score_jobs(region: str = "ES", workflow_type: str = "mobility", limit: int =
             result["vector_score"],
             result["llm_score"],
             result["verdict"],
-            result["reasoning"],
+            reasoning_str,
             json.dumps(result["matched_skills"]),
             json.dumps(result["missing_skills"])
         ))

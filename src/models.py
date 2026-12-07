@@ -270,6 +270,7 @@ def get_db() -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")
+    conn.execute("PRAGMA busy_timeout = 5000")
     return conn
 
 
@@ -289,12 +290,21 @@ def seed_companies():
         ("glovo", "Glovo", "https://careers.glovoapp.com", "ES", "mobility", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
         ("uber_eats", "Uber Eats", "https://www.uber.com/careers/list/", "ES", "mobility", '{"list": ".job-tile", "title": "h3", "link": "a@href", "location": ".location"}'),
         ("cabify", "Cabify", "https://jobs.cabify.com", "ES", "mobility", '{"list": ".position", "title": "h2", "link": "a@href", "location": ".location"}'),
-        ("bolt", "Bolt", "https://bolt.eu/careers/", "ES", "mobility", '{"list": ".job-item", "title": "h3", "link": "a@href", "location": ".location"}'),
         ("stuart", "Stuart", "https://stuart.com/careers/", "ES", "mobility", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
-        ("just_eat", "Just Eat Takeaway", "https://careers.justeattakeaway.com", "ES", "mobility", '{"list": ".job-item", "title": "h2", "link": "a@href", "location": ".location"}'),
+        ("just_eat_takeaway", "Just Eat Takeaway", "https://careers.justeattakeaway.com", "ES", "mobility", '{"list": ".job-item", "title": "h2", "link": "a@href", "location": ".location"}'),
         ("deliveroo", "Deliveroo", "https://deliveroo.applytojob.com", "ES", "mobility", '{"list": ".job", "title": "h3", "link": "a@href", "location": ".location"}'),
         ("getir", "Getir", "https://getir.careers", "ES", "mobility", '{"list": ".position", "title": "h3", "link": "a@href", "location": ".location"}'),
         ("gorillas", "Gorillas", "https://gorillas.io/careers", "ES", "mobility", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
+        ("freenow", "Freenow", "https://careers.freenow.com", "ES", "mobility", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
+        ("blacklane", "Blacklane", "https://careers.blacklane.com", "ES", "mobility", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
+        ("bolt", "Bolt", "https://bolt.eu/careers/", "ES", "mobility", '{"list": ".job-item", "title": "h3", "link": "a@href", "location": ".location"}'),
+        ("heetch", "Heetch", "https://heetch.com/careers/", "ES", "mobility", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
+        ("wolt", "Wolt", "https://wolt.com/careers/", "ES", "mobility", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
+        ("flink", "Flink", "https://flink.com/careers/", "ES", "mobility", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
+        ("blablacar", "BlaBlaCar", "https://www.blablacar.com/jobs", "ES", "mobility", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
+        ("uber", "Uber", "https://www.uber.com/careers/", "ES", "mobility", '{"list": ".job-tile", "title": "h3", "link": "a@href", "location": ".location"}'),
+        ("lyft", "Lyft", "https://www.lyft.com/careers", "ES", "mobility", '{"list": ".job-tile", "title": "h3", "link": "a@href", "location": ".location"}'),
+        ("via", "Via", "https://ridewithvia.com/careers/", "ES", "mobility", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
         ("infojobs", "InfoJobs", "https://www.infojobs.net", "ES", "marketplace", '{"list": ".job-card", "title": "h2", "link": "a@href", "location": ".location"}'),
         ("linkedin", "LinkedIn Jobs", "https://www.linkedin.com/jobs", "ES", "marketplace", '{"list": ".job-card", "title": "h3", "link": "a@href", "location": ".location"}'),
         ("tecnoempleo", "Tecnoempleo", "https://www.tecnoempleo.com", "ES", "marketplace", '{"list": ".job-item", "title": "h2", "link": "a@href", "location": ".location"}'),

@@ -11,14 +11,17 @@ workflows:
     config:
       companies:
         - "glovo"
-        - "uber_eats"
-        - "cabify"
-        - "bolt"
-        - "stuart"
-        - "just_eat"
         - "deliveroo"
-        - "getir"
-        - "gorillas"
+        - "freenow"
+        - "blacklane"
+        - "bolt"
+        - "heetch"
+        - "wolt"
+        - "flink"
+        - "blablacar"
+        - "uber"
+        - "lyft"
+        - "via"
       workflow_type: "mobility"
       region: "ES"
 
@@ -30,7 +33,6 @@ workflows:
     config:
       companies:
         - "uber"
-        - "bolt"
         - "free_now"
         - "wolt"
         - "lieferando"
